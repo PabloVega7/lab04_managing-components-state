@@ -38,11 +38,10 @@ export default function BookGrid() {
     // No-op for now
   };
 
-  const handleBookClick = (bookId) => {
+  const handleBookClick = (index) => {
     setBooksList(
-      booksList.map((book) => {
-        const currentBookId = book.isbn13 ?? book.title;
-        if (currentBookId === bookId) {
+      booksList.map((book, i) => {
+        if (i === index) {
           // Toggle the clicked book's selected state
           return { ...book, selected: !book.selected };
         } else {
@@ -71,7 +70,7 @@ export default function BookGrid() {
               key={bookId}
               book={book}
               isSelected={book.selected}
-              onClick={() => handleBookClick(bookId)}
+              onClick={() => handleBookClick(i)}
             />
           );
         })}
